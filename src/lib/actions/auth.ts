@@ -31,7 +31,13 @@ export async function inscription(_: EtatAuth, formData: FormData): Promise<Etat
   const nom = String(formData.get("nom_complet") ?? "").trim();
   if (!email || motDePasse.length < 8) return { erreur: "Email requis et mot de passe d'au moins 8 caractères." };
 
-  const origine = (await headers()).get("origin") ?? "";
+  const h = await headers();
+  const hote = h.get("x-forwarded-host") ?? h.get("host");
+  const origine =
+    h.get("origin") ??
+    (hote ? `${h.get("x-forwarded-proto") ?? "https"}://${hote}` : null) ??
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email,
