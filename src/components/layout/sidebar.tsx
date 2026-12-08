@@ -40,7 +40,7 @@ export function Marque() {
   return (
     <div className="flex items-center gap-2 px-2">
       <div className="flex size-6 items-center justify-center rounded-md bg-primary text-xs font-semibold text-primary-foreground">H</div>
-      <span className="text-sm font-semibold tracking-tight">Hôtels CRM</span>
+      <span className="text-sm font-semibold tracking-tight">Dash App</span>
     </div>
   );
 }

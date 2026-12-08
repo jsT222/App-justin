@@ -7,7 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Hôtels CRM", template: "%s · Hôtels CRM" },
+  title: { default: "Dash App", template: "%s · Dash App" },
   description: "Prospection, pipeline et suivi clients pour l'automatisation IA hôtelière.",
 };
 
